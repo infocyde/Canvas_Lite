@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mind Map</title>
+  <link rel="stylesheet" href="./css/app.css" />
+  <link rel="stylesheet" href="./css/canvas.css" />
+  <link rel="stylesheet" href="./css/nodes.css" />
+  <link rel="stylesheet" href="./css/ui.css" />
+  <!-- Import map keeps specifiers clean without a bundler (§3.2).
+       Layout is hand-rolled in /src/layout, so no vendored dependency is required. -->
+  <script type="importmap">
+    { "imports": {} }
+  </script>
+</head>
+<body>
+  <!-- Toolbar / overlay UI — NOT transformed (§3.3) -->
+  <header id="overlay-ui">
+    <div class="toolbar">
+      <div class="group">
+        <button id="btn-tool-select" class="tool active" title="Select tool (V)" aria-pressed="true">↖</button>
+        <button id="btn-tool-hand" class="tool" title="Hand / pan tool (H)" aria-pressed="false">✋</button>
+      </div>
+      <div class="group">
+        <button id="btn-new" title="New (clears current)">New</button>
+        <button id="btn-open" title="Open (Ctrl+O)">Open</button>
+        <button id="btn-save" title="Save (Ctrl+S)">Save</button>
+      </div>
+      <div class="group">
+        <button id="btn-undo" title="Undo (Ctrl+Z)" disabled>↶</button>
+        <button id="btn-redo" title="Redo (Ctrl+Shift+Z)" disabled>↷</button>
+      </div>
+      <div class="group">
+        <button id="btn-layout-tree" title="Tree layout (L)">Tree</button>
+        <button id="btn-layout-radial" title="Radial layout">Radial</button>
+      </div>
+      <div class="group">
+        <button id="btn-zoom-out" title="Zoom out">−</button>
+        <button id="btn-zoom-reset" title="Reset zoom (Ctrl+0)">100%</button>
+        <button id="btn-zoom-in" title="Zoom in">+</button>
+        <button id="btn-zoom-fit" title="Zoom to fit (Ctrl+1)">Fit</button>
+      </div>
+      <div class="group">
+        <button id="btn-style" title="Node style & colors">Style</button>
+        <button id="btn-import-image" title="Insert image">Image</button>
+        <button id="btn-search" title="Search (Ctrl+F)">Search</button>
+      </div>
+      <div class="group">
+        <details class="menu">
+          <summary>Export ▾</summary>
+          <div class="menu-body">
+            <button id="btn-export-json">JSON</button>
+            <button id="btn-export-svg">SVG</button>
+            <button id="btn-export-png">PNG</button>
+            <button id="btn-export-md">Markdown</button>
+            <hr />
+            <button id="btn-import-md">Import Markdown…</button>
+          </div>
+        </details>
+      </div>
+      <div class="group push">
+        <button id="btn-theme" title="Toggle theme">◐</button>
+      </div>
+    </div>
+    <div id="status" class="status"></div>
+    <div id="toast" class="toast"></div>
+  </header>
+
+  <!-- Canvas stack (§3.3) -->
+  <main id="canvas-root">
+    <div id="grid"></div>
+    <div id="transform-layer">
+      <svg id="edge-layer" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div id="node-layer"></div>
+    </div>
+    <div id="marquee"></div>
+    <textarea id="node-editor" spellcheck="false" wrap="soft"></textarea>
+    <div id="hint" class="hint">
+      Double-click empty space to add a node · <b>Tab</b> child · <b>Enter</b> sibling · <b>F2</b> edit · <b>L</b> layout
+    </div>
+  </main>
+
+  <!-- Node template (§3.1 <template> + cloneNode) -->
+  <template id="node-template">
+    <div class="node shape-rounded">
+      <button class="collapse-handle" tabindex="-1">−</button>
+      <div class="node-text"></div>
+      <span class="link-handle" title="Drag to link"></span>
+    </div>
+  </template>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mind Map — Browser Tests</title>
+  <style>
+    body { font: 14px system-ui, sans-serif; margin: 24px; color: #1b1f24; }
+    h1 { font-size: 18px; }
+    .case { padding: 4px 0; border-bottom: 1px solid #eee; }
+    .pass::before { content: "✓ "; color: #12894a; }
+    .fail::before { content: "✗ "; color: #c0392b; }
+    .fail { color: #c0392b; }
+    #summary { font-weight: 600; margin: 12px 0; }
+  </style>
+</head>
+<body>
+  <h1>Mind Map — Browser Tests</h1>
+  <div id="summary">running…</div>
+  <div id="out"></div>
+
+  <!-- offscreen node font size token used by measure.js -->
+  <div style="--node-font-size:14px"></div>
+
+  <script type="module">
+    import { measureText, MIN_W, MAX_W } from '../src/render/measure.js';
+    import { renderNodes, initNodePool, _poolForTest, visibleNodes } from '../src/render/node-pool.js';
+    import { validateDocument } from '../src/model/validate.js';
+
+    const out = document.getElementById('out');
+    let pass = 0, fail = 0;
+    function test(name, fn) {
+      const div = document.createElement('div');
+      div.className = 'case';
+      try { fn(); div.classList.add('pass'); div.textContent = name; pass++; }
+      catch (e) { div.classList.add('fail'); div.textContent = name + ' — ' + e.message; fail++; }
+      out.appendChild(div);
+    }
+    const assert = (c, m) => { if (!c) throw new Error(m || 'assertion failed'); };
+    async function atest(name, fn) {
+      const div = document.createElement('div');
+      div.className = 'case';
+      try { await fn(); div.classList.add('pass'); div.textContent = name; pass++; }
+      catch (e) { div.classList.add('fail'); div.textContent = name + ' — ' + e.message; fail++; }
+      out.appendChild(div);
+    }
+    // real node template + a sized #canvas-root wrapper (needed for shapes/images/culling)
+    function realTemplate() {
+      const tpl = document.createElement('template');
+      tpl.innerHTML = '<div class="node shape-rounded"><button class="collapse-handle"></button><div class="node-text"></div><span class="link-handle"></span></div>';
+      return tpl;
+    }
+    function sizedLayer(w = 800, h = 600) {
+      const root = document.createElement('div');
+      root.id = 'canvas-root';
+      root.style.cssText = `position:absolute;left:-9999px;width:${w}px;height:${h}px`;
+      const layer = document.createElement('div');
+      root.appendChild(layer);
+      document.body.appendChild(root);
+      return layer;
+    }
+
+    // --- measurement (§6.3) ---
+    test('measureText clamps width to [MIN_W, MAX_W]', () => {
+      const w1 = measureText('x', 14).width;
+      assert(w1 >= MIN_W, 'min width');
+      const w2 = measureText('word '.repeat(80), 14).width;
+      assert(w2 <= MAX_W, 'max width');
+    });
+    test('measureText grows height for multi-line text', () => {
+      const one = measureText('single', 14).height;
+      const many = measureText('a\nb\nc\nd', 14).height;
+      assert(many > one, 'multiline taller');
+    });
+    test('measureText handles emoji without collapsing', () => {
+      const h = measureText('😀🎉🚀 party', 14);
+      assert(h.width >= MIN_W && h.height > 0, 'emoji measured');
+    });
+
+    // --- node pool identity (§5.3) ---
+    test('node pool reuses elements across renders (stable identity)', () => {
+      const layer = document.createElement('div');
+      const tpl = document.createElement('template');
+      tpl.innerHTML = '<div class="node"><button class="collapse-handle"></button><div class="node-text"></div><span class="link-handle"></span></div>';
+      initNodePool(layer, tpl);
+      const mk = (ids) => ({
+        doc: {
+          rootId: ids[0],
+          nodes: ids.map((id, i) => ({ id, parentId: i ? ids[0] : null, position: { x: i * 10, y: 0 }, size: { width: 100, height: 40 }, text: id, collapsed: false, pinned: false, style: { shape: 'rounded' } })),
+          edges: ids.slice(1).map((id) => ({ id: 'e' + id, source: ids[0], target: id, kind: 'hierarchy' })),
+        },
+        selection: new Set(), editingId: null, viewport: { x: 0, y: 0, zoom: 1 },
+      });
+      renderNodes(mk(['a', 'b', 'c']));
+      const seen = new WeakSet();
+      for (const el of _poolForTest().values()) seen.add(el);
+      const elA = _poolForTest().get('a');
+      renderNodes(mk(['a', 'b', 'c', 'd'])); // add one
+      assert(_poolForTest().get('a') === elA, 'element A reused, not recreated');
+      assert(seen.has(_poolForTest().get('b')), 'element B reused');
+      renderNodes(mk(['a', 'b'])); // remove c,d
+      assert(!_poolForTest().has('c'), 'removed node cleaned up');
+      assert(_poolForTest().get('a') === elA, 'A still identical after removals');
+    });
+
+    // --- shapes (D1) ---
+    await atest('polygonal shapes render an SVG background path', async () => {
+      const doc = validateDocument(await (await fetch('../fixtures/shapes.mindmap.json')).json()).doc;
+      initNodePool(sizedLayer(), realTemplate());
+      renderNodes({ doc, selection: new Set(), editingId: null, viewport: { x: 400, y: 300, zoom: 1 } });
+      const poly = [...document.querySelectorAll('.node.poly-shape .node-bg path')];
+      assert(poly.length === 4, `expected 4 polygon backgrounds, got ${poly.length}`);
+      assert(poly.every(p => p.getAttribute('d')), 'each polygon has path data');
+    });
+
+    // --- images (D2) ---
+    await atest('image node renders an <img> layer', async () => {
+      const doc = validateDocument(await (await fetch('../fixtures/images.mindmap.json')).json()).doc;
+      initNodePool(sizedLayer(), realTemplate());
+      renderNodes({ doc, selection: new Set(), editingId: null, viewport: { x: 300, y: 300, zoom: 1 } });
+      const imgs = document.querySelectorAll('.node.has-image img.node-img');
+      assert(imgs.length === 2, `expected 2 image nodes, got ${imgs.length}`);
+      assert([...imgs].every(i => i.src.startsWith('data:image/')), 'images use data URLs');
+    });
+
+    // --- culling (§2.1) ---
+    await atest('viewport culling renders far fewer than all nodes at 500', async () => {
+      const doc = validateDocument(await (await fetch('../fixtures/500-nodes.mindmap.json')).json()).doc;
+      const layer = sizedLayer(800, 600);
+      const vp = { x: 0, y: 0, zoom: 0.6 };
+      const shown = visibleNodes(doc, vp, layer.closest('#canvas-root'));
+      assert(shown.length < doc.nodes.length, 'culls some nodes');
+      assert(shown.length > 0, 'still shows something');
+      // below threshold -> returns everything
+      const small = { ...doc, nodes: doc.nodes.slice(0, 50) };
+      assert(visibleNodes(small, vp, layer.closest('#canvas-root')).length === 50, 'no culling below 300 nodes');
+    });
+
+    document.getElementById('summary').textContent = `${pass} passed, ${fail} failed`;
+    document.getElementById('summary').style.color = fail ? '#c0392b' : '#12894a';
+  </script>
+</body>
+</html>

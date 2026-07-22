@@ -1,0 +1,101 @@
+{
+  "schema": "mindmap",
+  "version": 2,
+  "id": "doc-3100",
+  "title": "Images",
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z",
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "rootId": "root",
+  "nodes": [
+    {
+      "id": "root",
+      "parentId": null,
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 120,
+        "height": 40
+      },
+      "text": "Root",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "shape": "rounded"
+      }
+    },
+    {
+      "id": "n-3101",
+      "parentId": "root",
+      "position": {
+        "x": 220,
+        "y": -60
+      },
+      "size": {
+        "width": 160,
+        "height": 120
+      },
+      "text": "photo",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "shape": "rounded"
+      },
+      "image": {
+        "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
+        "fit": "cover",
+        "natural": {
+          "width": 1,
+          "height": 1
+        }
+      }
+    },
+    {
+      "id": "n-3103",
+      "parentId": "root",
+      "position": {
+        "x": 220,
+        "y": 80
+      },
+      "size": {
+        "width": 160,
+        "height": 120
+      },
+      "text": "contain fit",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "shape": "rounded"
+      },
+      "image": {
+        "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
+        "fit": "contain",
+        "natural": {
+          "width": 1,
+          "height": 1
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-3102",
+      "source": "root",
+      "target": "n-3101",
+      "kind": "hierarchy"
+    },
+    {
+      "id": "e-3104",
+      "source": "root",
+      "target": "n-3103",
+      "kind": "hierarchy"
+    }
+  ],
+  "meta": {}
+}

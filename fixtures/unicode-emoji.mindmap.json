@@ -1,0 +1,85 @@
+{
+  "schema": "mindmap",
+  "version": 2,
+  "id": "doc-0700",
+  "title": "Unicode 🌍",
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z",
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "rootId": "root",
+  "nodes": [
+    {
+      "id": "root",
+      "parentId": null,
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 120,
+        "height": 40
+      },
+      "text": "Идея 💡",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "shape": "rounded"
+      }
+    },
+    {
+      "id": "n-0701",
+      "parentId": "root",
+      "position": {
+        "x": 220,
+        "y": -60
+      },
+      "size": {
+        "width": 120,
+        "height": 40
+      },
+      "text": "café — naïve — 日本語",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "shape": "rounded"
+      }
+    },
+    {
+      "id": "n-0703",
+      "parentId": "root",
+      "position": {
+        "x": 220,
+        "y": 40
+      },
+      "size": {
+        "width": 120,
+        "height": 40
+      },
+      "text": "😀🎉🚀 multi\nline",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "shape": "rounded"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-0702",
+      "source": "root",
+      "target": "n-0701",
+      "kind": "hierarchy"
+    },
+    {
+      "id": "e-0704",
+      "source": "root",
+      "target": "n-0703",
+      "kind": "hierarchy"
+    }
+  ],
+  "meta": {}
+}

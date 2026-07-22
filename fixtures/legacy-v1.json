@@ -1,0 +1,61 @@
+{
+  "schema": "mindmap",
+  "version": 1,
+  "id": "doc-9000",
+  "title": "Legacy v1",
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z",
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "rootId": "root",
+  "nodes": [
+    {
+      "id": "root",
+      "parentId": null,
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 120,
+        "height": 40
+      },
+      "text": "Root",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "shape": "rounded"
+      }
+    },
+    {
+      "id": "n-9001",
+      "parentId": "root",
+      "position": {
+        "x": 200,
+        "y": 0
+      },
+      "size": {
+        "width": 120,
+        "height": 40
+      },
+      "text": "child",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "shape": "rounded"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-9002",
+      "source": "root",
+      "target": "n-9001",
+      "kind": "hierarchy"
+    }
+  ],
+  "meta": {}
+}

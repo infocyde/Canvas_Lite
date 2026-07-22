@@ -1,0 +1,85 @@
+{
+  "schema": "mindmap",
+  "version": 2,
+  "id": "doc-1000",
+  "title": "Pinned",
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z",
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "rootId": "root",
+  "nodes": [
+    {
+      "id": "root",
+      "parentId": null,
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 120,
+        "height": 40
+      },
+      "text": "Root",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "shape": "rounded"
+      }
+    },
+    {
+      "id": "n-1001",
+      "parentId": "root",
+      "position": {
+        "x": 300,
+        "y": -100
+      },
+      "size": {
+        "width": 120,
+        "height": 40
+      },
+      "text": "pinned node",
+      "collapsed": false,
+      "pinned": true,
+      "style": {
+        "shape": "rounded"
+      }
+    },
+    {
+      "id": "n-1003",
+      "parentId": "root",
+      "position": {
+        "x": 220,
+        "y": 60
+      },
+      "size": {
+        "width": 120,
+        "height": 40
+      },
+      "text": "normal node",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "shape": "rounded"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-1002",
+      "source": "root",
+      "target": "n-1001",
+      "kind": "hierarchy"
+    },
+    {
+      "id": "e-1004",
+      "source": "root",
+      "target": "n-1003",
+      "kind": "hierarchy"
+    }
+  ],
+  "meta": {}
+}

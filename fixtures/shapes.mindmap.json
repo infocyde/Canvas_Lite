@@ -1,0 +1,271 @@
+{
+  "schema": "mindmap",
+  "version": 2,
+  "id": "doc-3000",
+  "title": "Shapes",
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z",
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "rootId": "root",
+  "nodes": [
+    {
+      "id": "root",
+      "parentId": null,
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 120,
+        "height": 40
+      },
+      "text": "Root",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "shape": "rounded"
+      }
+    },
+    {
+      "id": "n-3001",
+      "parentId": "root",
+      "position": {
+        "x": 220,
+        "y": -240
+      },
+      "size": {
+        "width": 120,
+        "height": 40
+      },
+      "text": "rounded",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "fill": "#eef",
+        "stroke": "#88a",
+        "shape": "rounded"
+      }
+    },
+    {
+      "id": "n-3003",
+      "parentId": "root",
+      "position": {
+        "x": 220,
+        "y": -180
+      },
+      "size": {
+        "width": 120,
+        "height": 40
+      },
+      "text": "pill",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "fill": "#eef",
+        "stroke": "#88a",
+        "shape": "pill"
+      }
+    },
+    {
+      "id": "n-3005",
+      "parentId": "root",
+      "position": {
+        "x": 220,
+        "y": -120
+      },
+      "size": {
+        "width": 120,
+        "height": 40
+      },
+      "text": "rect",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "fill": "#eef",
+        "stroke": "#88a",
+        "shape": "rect"
+      }
+    },
+    {
+      "id": "n-3007",
+      "parentId": "root",
+      "position": {
+        "x": 220,
+        "y": -60
+      },
+      "size": {
+        "width": 120,
+        "height": 40
+      },
+      "text": "ellipse",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "fill": "#eef",
+        "stroke": "#88a",
+        "shape": "ellipse"
+      }
+    },
+    {
+      "id": "n-3009",
+      "parentId": "root",
+      "position": {
+        "x": 220,
+        "y": 0
+      },
+      "size": {
+        "width": 120,
+        "height": 40
+      },
+      "text": "diamond",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "fill": "#eef",
+        "stroke": "#88a",
+        "shape": "diamond"
+      }
+    },
+    {
+      "id": "n-3011",
+      "parentId": "root",
+      "position": {
+        "x": 220,
+        "y": 60
+      },
+      "size": {
+        "width": 120,
+        "height": 40
+      },
+      "text": "hexagon",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "fill": "#eef",
+        "stroke": "#88a",
+        "shape": "hexagon"
+      }
+    },
+    {
+      "id": "n-3013",
+      "parentId": "root",
+      "position": {
+        "x": 220,
+        "y": 120
+      },
+      "size": {
+        "width": 120,
+        "height": 40
+      },
+      "text": "parallelogram",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "fill": "#eef",
+        "stroke": "#88a",
+        "shape": "parallelogram"
+      }
+    },
+    {
+      "id": "n-3015",
+      "parentId": "root",
+      "position": {
+        "x": 220,
+        "y": 180
+      },
+      "size": {
+        "width": 120,
+        "height": 40
+      },
+      "text": "cloud",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "fill": "#eef",
+        "stroke": "#88a",
+        "shape": "cloud"
+      }
+    },
+    {
+      "id": "n-3017",
+      "parentId": "root",
+      "position": {
+        "x": 220,
+        "y": 240
+      },
+      "size": {
+        "width": 120,
+        "height": 40
+      },
+      "text": "none",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "fill": "#eef",
+        "stroke": "#88a",
+        "shape": "none"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-3002",
+      "source": "root",
+      "target": "n-3001",
+      "kind": "hierarchy"
+    },
+    {
+      "id": "e-3004",
+      "source": "root",
+      "target": "n-3003",
+      "kind": "hierarchy"
+    },
+    {
+      "id": "e-3006",
+      "source": "root",
+      "target": "n-3005",
+      "kind": "hierarchy"
+    },
+    {
+      "id": "e-3008",
+      "source": "root",
+      "target": "n-3007",
+      "kind": "hierarchy"
+    },
+    {
+      "id": "e-3010",
+      "source": "root",
+      "target": "n-3009",
+      "kind": "hierarchy"
+    },
+    {
+      "id": "e-3012",
+      "source": "root",
+      "target": "n-3011",
+      "kind": "hierarchy"
+    },
+    {
+      "id": "e-3014",
+      "source": "root",
+      "target": "n-3013",
+      "kind": "hierarchy"
+    },
+    {
+      "id": "e-3016",
+      "source": "root",
+      "target": "n-3015",
+      "kind": "hierarchy"
+    },
+    {
+      "id": "e-3018",
+      "source": "root",
+      "target": "n-3017",
+      "kind": "hierarchy"
+    }
+  ],
+  "meta": {}
+}

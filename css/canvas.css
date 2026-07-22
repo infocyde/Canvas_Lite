@@ -1,0 +1,80 @@
+/* canvas.css — the three-layer canvas stack (§3.3), grid, marquee, editor */
+
+#canvas-root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--canvas-bg);
+  cursor: default;
+  touch-action: none; /* we handle all pointer gestures */
+}
+#canvas-root.hand-mode { cursor: grab; }
+#canvas-root.panning { cursor: grabbing; }
+/* in hand mode, nodes shouldn't show the move/grab affordance */
+#canvas-root.hand-mode .node { cursor: grab; }
+
+/* dot grid — background tracks the viewport (grid.js) */
+#grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--grid-dot) 1.4px, transparent 1.4px);
+  background-size: 40px 40px;
+  background-position: 0 0;
+  pointer-events: none;
+}
+
+/* the ONE element that carries the transform (§3.3) */
+#transform-layer {
+  position: absolute;
+  top: 0; left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+#edge-layer {
+  position: absolute;
+  top: 0; left: 0;
+  overflow: visible;
+  pointer-events: none;
+  /* huge box so paths aren't clipped; coordinates are world-space */
+  width: 1px; height: 1px;
+}
+
+#node-layer {
+  position: absolute;
+  top: 0; left: 0;
+  width: 0; height: 0;
+}
+
+/* marquee selection rect — screen space, in overlay */
+#marquee {
+  position: fixed;
+  display: none;
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  z-index: 5;
+  pointer-events: none;
+  border-radius: 2px;
+}
+
+/* inline text editor overlay (§6.3) — screen space, scaled to viewport zoom */
+#node-editor {
+  position: fixed;
+  display: none;
+  z-index: 6;
+  margin: 0;
+  padding: 8px 12px;
+  border: 2px solid var(--node-sel);
+  border-radius: 8px;
+  background: var(--node-fill);
+  color: var(--node-text);
+  font-family: var(--ui-font);
+  font-size: var(--node-font-size);
+  line-height: 1.35;
+  resize: none;
+  overflow: hidden;
+  outline: none;
+  box-shadow: 0 4px 18px rgba(0,0,0,.18);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}

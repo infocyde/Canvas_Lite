@@ -1,0 +1,122 @@
+{
+  "schema": "mindmap",
+  "version": 2,
+  "id": "doc-0800",
+  "title": "Cross Links",
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z",
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "rootId": "root",
+  "nodes": [
+    {
+      "id": "root",
+      "parentId": null,
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 120,
+        "height": 40
+      },
+      "text": "Root",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "shape": "rounded"
+      }
+    },
+    {
+      "id": "n-0801",
+      "parentId": "root",
+      "position": {
+        "x": 200,
+        "y": -80
+      },
+      "size": {
+        "width": 120,
+        "height": 40
+      },
+      "text": "A",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "shape": "rounded"
+      }
+    },
+    {
+      "id": "n-0803",
+      "parentId": "root",
+      "position": {
+        "x": 200,
+        "y": 80
+      },
+      "size": {
+        "width": 120,
+        "height": 40
+      },
+      "text": "B",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "shape": "rounded"
+      }
+    },
+    {
+      "id": "n-0805",
+      "parentId": "n-0801",
+      "position": {
+        "x": 400,
+        "y": -80
+      },
+      "size": {
+        "width": 120,
+        "height": 40
+      },
+      "text": "A.1",
+      "collapsed": false,
+      "pinned": false,
+      "style": {
+        "shape": "rounded"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-0802",
+      "source": "root",
+      "target": "n-0801",
+      "kind": "hierarchy"
+    },
+    {
+      "id": "e-0804",
+      "source": "root",
+      "target": "n-0803",
+      "kind": "hierarchy"
+    },
+    {
+      "id": "e-0806",
+      "source": "n-0801",
+      "target": "n-0805",
+      "kind": "hierarchy"
+    },
+    {
+      "id": "lk-0807",
+      "source": "n-0805",
+      "target": "n-0803",
+      "kind": "link",
+      "label": "relates to"
+    },
+    {
+      "id": "lk-0808",
+      "source": "n-0803",
+      "target": "n-0801",
+      "kind": "link"
+    }
+  ],
+  "meta": {}
+}
